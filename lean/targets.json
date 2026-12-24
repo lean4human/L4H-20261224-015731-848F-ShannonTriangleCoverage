@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "62fc0f494d30c0e738d77ab43bc4b6c93b75ab2b011d4088938d93dbbfe55a41",
-      "source": {
-        "revision": "a5201f39a7c3185432f46e3f4b5c04a752657e72",
-        "path": "README.md",
-        "sha256": "ab575819a961bd772be8a17afc4c919a1cd921677061039b704e4de2ba16de3b",
-        "authors": [
-          "N. J. A. Sloane"
-        ],
-        "locator": "Michael S. Branicky, OEIS A397297, revision seven, lines five and six, conjecture in the comment, restating the comment on line twelve of A397219.",
-        "prior_credit": "N. J. A. Sloane recorded the conjecture for Scott R. Shannon’s triangle on June 19. On June 20 Michael S. Branicky stated it in the inverse entry as the absence of missing positions. On June 21 Sloane reworded it as coverage of every integer from two onward. Sudharsan Rajendiran gave two formal statements. The reductions by nixhound and stjordanis require further hypotheses."
-      },
       "reading": {
         "en": {
           "statement": "Form a triangle with rows $r=0,1,\\ldots$ and columns $0\\le k\\le r$. Start with $T(0,0)=2$. Fill each successive row from left to right. At $(r,k)$ choose the least unused positive integer whose greatest common divisor with **each** of the following earlier entries exceeds $1$.\n\n* If $k<r$, include $T(r-1,k)$.\n* If $k>0$, include both $T(r-1,k-1)$ and $T(r,k-1)$.\n\nRead the triangle in that order, numbering positions from $1$. The first ten entries are $2,4,6,8,10,12,14,16,18,3$.\n\nFor $n\\ge 2$, write $I(n)$ for the first position occupied by $n$, and set $I(n)=-1$ if $n$ never occurs.\n\nDoes every integer $n\\ge 2$ eventually appear? Equivalently, is $I(n)$ positive for every such integer? For example, $I(2)=1$ and $I(3)=10$.",
@@ -35,7 +23,43 @@
           "title": "从二开始的共因数贪心三角形会出现所有大于一的整数吗？",
           "value": "规则排除了重复，却没有直接限制相邻条件能把一个固定整数挡在表外多久。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The top entry has position one. Three first occurs at position ten. Zero is never a position. Absence gives minus one even if the search for a position would run forever. No upper bound from the table is imposed.",
+        "correspondence": {
+          "conclusion": "Each integer at least two occurs, and its first positive position is the unique output of the index rule.",
+          "correspondence": "The internal index j starts at zero. The row starts at r times its successor divided by two. At the left edge only the entry directly above in the same column counts. At the right edge only the previous column in each of the current and preceding rows counts. In the interior all three count. The minimum exists because arbitrarily large multiples of their product are available. The public index is j plus one. The question concerns all integers at least two, with a separate positive witness position for each. Existence states the conjectured direction without assuming termination of an inverse search. If the number occurs, its nonempty set of positive positions has a least element. That position is the unique output of the index rule. Conversely, the witness in the target is already an occurrence. The index formulation therefore asks exactly the coverage question. The missing case defines the index even if coverage fails.",
+          "definitions": "The common factor may differ for different neighbors. The initial entry is $2$. No upper bound on the row or the integer is assumed. For every integer at least two, the integer output is the least positive position containing that number, or minus one if there is no such position.",
+          "hypotheses": "Every integer at least two.",
+          "reviewer": "site-review-_PF-RVg2mDkKXhgk-RfDwjSYIX7Xxw0TNIoVlji7DLY",
+          "scope": "The question concerns all integers at least two, with a separate positive witness position for each. Existence states the conjectured direction without assuming termination of an inverse search.",
+          "source_statement": "Form a triangle with rows $r=0,1,\\ldots$ and columns $0\\le k\\le r$. Start with $T(0,0)=2$. Fill each successive row from left to right. At $(r,k)$ choose the least unused positive integer whose greatest common divisor with **each** of the following earlier entries exceeds $1$.\n\n* If $k<r$, include $T(r-1,k)$.\n* If $k>0$, include both $T(r-1,k-1)$ and $T(r,k-1)$.\n\nRead the triangle in that order, numbering positions from $1$. The first ten entries are $2,4,6,8,10,12,14,16,18,3$.\n\nFor $n\\ge 2$, write $I(n)$ for the first position occupied by $n$, and set $I(n)=-1$ if $n$ never occurs.\n\nDoes every integer $n\\ge 2$ eventually appear? Equivalently, is $I(n)$ positive for every such integer? For example, $I(2)=1$ and $I(3)=10$."
+        },
+        "dependencies": "Greatest common divisors of natural numbers, row indexing, minimum over a nonempty set of positive integers, finite prefixes, and lookup at a positive position. The output is an integer to allow the missing value.",
+        "domains": "The common factor may differ for different neighbors. The initial entry is $2$. No upper bound on the row or the integer is assumed.",
+        "evidence": {
+          "audit_sha256": "369ce1f517d923e3bfe9e70f48b99cdf7357ca9e3be6521b39e29f6409a7d8fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b04ba3612a3da173509b11fbd3f8c645998f6a4bb00437436fccfa4827546e3a"
+        },
+        "nonvacuity": "The integer two has position one. The first row below it consists of four and six. The rule imposes at least one divisor condition at each later step.",
+        "preparer": "site-publication-a5201f39a7c3185432f46e3f4b5c04a752657e72",
+        "reviewer": "site-review-_PF-RVg2mDkKXhgk-RfDwjSYIX7Xxw0TNIoVlji7DLY",
+        "source_sha256": "ab575819a961bd772be8a17afc4c919a1cd921677061039b704e4de2ba16de3b",
+        "target_digest": "62fc0f494d30c0e738d77ab43bc4b6c93b75ab2b011d4088938d93dbbfe55a41"
+      },
+      "source": {
+        "authors": [
+          "N. J. A. Sloane"
+        ],
+        "locator": "Michael S. Branicky, OEIS A397297, revision seven, lines five and six, conjecture in the comment, restating the comment on line twelve of A397219.",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane recorded the conjecture for Scott R. Shannon’s triangle on June 19. On June 20 Michael S. Branicky stated it in the inverse entry as the absence of missing positions. On June 21 Sloane reworded it as coverage of every integer from two onward. Sudharsan Rajendiran gave two formal statements. The reductions by nixhound and stjordanis require further hypotheses.",
+        "revision": "a5201f39a7c3185432f46e3f4b5c04a752657e72",
+        "sha256": "ab575819a961bd772be8a17afc4c919a1cd921677061039b704e4de2ba16de3b"
+      },
+      "state": "ready",
+      "target_digest": "62fc0f494d30c0e738d77ab43bc4b6c93b75ab2b011d4088938d93dbbfe55a41"
     }
   }
 }
