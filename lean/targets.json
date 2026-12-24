@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-015731-848F-ShannonTriangleCoverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "62fc0f494d30c0e738d77ab43bc4b6c93b75ab2b011d4088938d93dbbfe55a41",
+      "source": {
+        "revision": "a5201f39a7c3185432f46e3f4b5c04a752657e72",
+        "path": "README.md",
+        "sha256": "ab575819a961bd772be8a17afc4c919a1cd921677061039b704e4de2ba16de3b",
+        "authors": [
+          "N. J. A. Sloane"
+        ],
+        "locator": "Michael S. Branicky, OEIS A397297, revision seven, lines five and six, conjecture in the comment, restating the comment on line twelve of A397219.",
+        "prior_credit": "N. J. A. Sloane recorded the conjecture for Scott R. Shannon’s triangle on June 19. On June 20 Michael S. Branicky stated it in the inverse entry as the absence of missing positions. On June 21 Sloane reworded it as coverage of every integer from two onward. Sudharsan Rajendiran gave two formal statements. The reductions by nixhound and stjordanis require further hypotheses."
+      },
+      "reading": {
+        "en": {
+          "statement": "Form a triangle with rows $r=0,1,\\ldots$ and columns $0\\le k\\le r$. Start with $T(0,0)=2$. Fill each successive row from left to right. At $(r,k)$ choose the least unused positive integer whose greatest common divisor with **each** of the following earlier entries exceeds $1$.\n\n* If $k<r$, include $T(r-1,k)$.\n* If $k>0$, include both $T(r-1,k-1)$ and $T(r,k-1)$.\n\nRead the triangle in that order, numbering positions from $1$. The first ten entries are $2,4,6,8,10,12,14,16,18,3$.\n\nFor $n\\ge 2$, write $I(n)$ for the first position occupied by $n$, and set $I(n)=-1$ if $n$ never occurs.\n\nDoes every integer $n\\ge 2$ eventually appear? Equivalently, is $I(n)$ positive for every such integer? For example, $I(2)=1$ and $I(3)=10$.",
+          "title": "Does the greedy triangle starting at two contain every integer above one?",
+          "value": "The rule prevents repetitions but gives no immediate bound on how long the neighbors can keep excluding a fixed integer."
+        },
+        "zh": {
+          "statement": "把三角形的行编号为 $r=0,1,\\ldots$，每行的列编号为 $0\\le k\\le r$。从 $T(0,0)=2$ 开始，逐行从左到右填数。在 $(r,k)$ 处填入使下列每个相邻项都与它有大于 $1$ 的公因数的最小未用正整数。\n\n* 若 $k<r$，计入 $T(r-1,k)$。\n* 若 $k>0$，同时计入 $T(r-1,k-1)$ 和 $T(r,k-1)$。\n\n按填数顺序从 $1$ 开始给位置编号。前十项为 $2,4,6,8,10,12,14,16,18,3$。\n\n对整数 $n\\ge 2$，记 $I(n)$ 为 $n$ 首次出现的位置。若它永远不出现，规定 $I(n)=-1$。\n\n每个整数 $n\\ge 2$ 最终都会出现吗？等价地，对每个这样的整数，$I(n)$ 都是正数吗？例如，$I(2)=1$，$I(3)=10$。",
+          "title": "从二开始的共因数贪心三角形会出现所有大于一的整数吗？",
+          "value": "规则排除了重复，却没有直接限制相邻条件能把一个固定整数挡在表外多久。"
+        }
+      }
+    }
+  }
 }
